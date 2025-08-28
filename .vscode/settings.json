@@ -1,0 +1,9 @@
+{
+  "editor.fontSize": 15,
+  "editor.codeLensFontSize": 0,
+  "editor.minimap.sectionHeaderFontSize": 10,
+  "editor.inlayHints.fontSize": 0,
+  "workbench.sash.size": 4,
+  "editor.tabSize": 4,
+  "editor.minimap.sectionHeaderLetterSpacing": 1
+}

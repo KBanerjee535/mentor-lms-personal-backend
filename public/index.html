@@ -1,0 +1,118 @@
+<!-- <!DOCTYPE html>
+<html lang="en"> -->
+<!-- <head>
+    <style></style>
+    <meta charset="utf-8" />
+    <title>Solar Link</title>
+    <base href="/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon-16x16.png"
+    />
+    <link rel="manifest" href="assets/site.webmanifest" />
+    <link rel="mask-icon" href="assets/safari-pinned-tab.svg" color="#5bbad5" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+  </head> -->
+
+<!-- <body> -->
+<!-- <video width="480" controls autoplay muted>
+      <source
+        src="https://mentor.x-studio.io/stream/?videoId=64312986-1081-46e8-965f-157bd1675098&access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InN1ZGVlcEBpdG9idXouY29tIiwic3ViIjoiZWNhNTcyMGMtNGQ3Yi00ZTg1LWE0NDItN2FhZmE3NzE1NjAzIiwicm9sZSI6eyJpZCI6IjI3MTVlYjEyLTBkNzctNGM4ZS04YTM3LTcyMGQxMjE4NmVkOSIsIm5hbWUiOiJBZG1pbiIsInVzZXJUeXBlIjoiQURNSU4iLCJwcml2aWxlZ2VzIjpbMTAxLDEwMiw0MDEsNDAyLDQwMyw0MDQsNTAxLDcwMSw3MDIsNzAzLDcwNF19LCJpYXQiOjE3Mjg5OTQyMDgsImV4cCI6MTcyOTAwNTAwOH0.sduyLI4vYDJysQQEuA9haB5xqXPQbYYr9DZ4rTlwIdM"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video> -->
+<!-- <img
+      src="file:///Users/it062304/mentor-lms/public/uploads/1727948259911-shimla.jpeg"
+      alt=""
+      srcset=""
+    /> -->
+<!-- <video width="480" controls autoplay muted>
+      <source
+        src="http://localhost:4001/stream/?videoId=076b3bfa-f25f-4634-ae1e-185b011a18de&access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InN1ZGVlcEBpdG9idXouY29tIiwic3ViIjoiZDg3ZTg2OGUtZmEyMS00YjJkLWFhM2YtYTM2MzdiYjJiZjNiIiwicm9sZSI6eyJpZCI6ImE3Y2NhMmEzLWE1ZmEtNGY2ZC04NTQ3LTgxMTI5Y2E4ZjAxYiIsIm5hbWUiOiJBZG1pbiIsInVzZXJUeXBlIjoiQURNSU4iLCJwcml2aWxlZ2VzIjpbMTAxLDEwMiw0MDEsNDAyLDQwMyw0MDQsNTAxLDcwMSw3MDIsNzAzLDcwNCw5MDEsOTAyLDkwMyw5MDRdfSwiaWF0IjoxNzI5MDY1NjA4LCJleHAiOjE3MjkwNzY0MDh9.ET_Qtm0kcJZ1UHiEH4Cf7aV1kQG5YT9gCWn4Vp_93aE"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video> -->
+<!-- </body> -->
+<!-- </html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link href="https://vjs.zencdn.net/8.16.1/video-js.css" rel="stylesheet" />
+    <script defer src="https://vjs.zencdn.net/8.16.1/video.min.js"></script>
+
+    <title>Document</title>
+  </head>
+  <body>
+    <video
+      id="my-video"
+      class="video-js"
+      controls
+      preload="auto"
+      width="640"
+      height="264"
+      data-setup="{}"
+      autoplay
+    ></video>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <script>
+      const videoId =
+        'id=dbadccb9-c051-48ac-a117-ba99b9862a5e&access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InN1ZGVlcEBpdG9idXouY29tIiwic3ViIjoiZDg3ZTg2OGUtZmEyMS00YjJkLWFhM2YtYTM2MzdiYjJiZjNiIiwicm9sZSI6eyJpZCI6ImE3Y2NhMmEzLWE1ZmEtNGY2ZC04NTQ3LTgxMTI5Y2E4ZjAxYiIsIm5hbWUiOiJBZG1pbiIsInVzZXJUeXBlIjoiQURNSU4iLCJwcml2aWxlZ2VzIjpbMTAxLDEwMiw0MDEsNDAyLDQwMyw0MDQsNTAxLDcwMSw3MDIsNzAzLDcwNCw5MDEsOTAyLDkwMyw5MDRdfSwiaWF0IjoxNzMwOTc2NzA0LCJleHAiOjE3MzA5ODc1MDR9.ZmOyEDoM2t3fLLTG4VEUjM7-A98a97TvPkwcjSgw2pk';
+      const video = document.getElementById('my-video');
+
+      // Example function to use videoUrl after it is set
+      function playVideo(videoUrl) {
+        // You can add additional logic here to handle the video
+        if (Hls.isSupported()) {
+          const hls = new Hls();
+          hls.loadSource(videoUrl);
+          hls.attachMedia(video);
+          hls.on(Hls.Events.ERROR, function (event, data) {
+            console.error('HLS Error:', data);
+          });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = videoUrl;
+          video.play();
+        }
+      }
+
+      fetch(`http://localhost:4001/stream/?${videoId}`)
+        .then((response) => response.json())
+        .then((data) => {
+          const videoUrl = data.videoUrl;
+          playVideo(videoUrl);
+        })
+        .catch((error) => {
+          console.error('Error loading video URL:', error);
+        });
+    </script>
+  </body>
+</html>

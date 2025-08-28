@@ -1,0 +1,442 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AccountTypeResponse {
+  role: String!
+  user: User!
+}
+
+type BoughtCourseListResponse {
+  categories: [Category!]!
+  chapters: [Chapter!]
+  completionPercent: Float
+  courseStatus: Boolean
+  createdAt: DateTime!
+  description: String!
+  difficulty: Int!
+  id: ID!
+  keywords: [Keyword!]!
+  name: String!
+  price: Float!
+  thumbnail: File
+  updatedAt: DateTime!
+  users: [boughtUsers!]
+  wishListed: Boolean!
+}
+
+type Category {
+  id: String!
+  name: String!
+  slug: String!
+}
+
+type Chapter {
+  description: String!
+  id: String!
+  title: String!
+  videos: [Video!]
+}
+
+type Course {
+  description: String
+  difficulty: String
+  id: String!
+  name: String!
+  price: String
+  status: Boolean
+  thumbnail: File
+}
+
+type CourseListResponse {
+  categories: [Category!]!
+  chapters: [Chapter!]
+  completionPercent: Float
+  courseStatus: Boolean
+  createdAt: DateTime!
+  description: String!
+  difficulty: Int!
+  id: ID!
+  keywords: [Keyword!]!
+  name: String!
+  price: Float!
+  thumbnail: File
+  updatedAt: DateTime!
+  wishListed: Boolean!
+}
+
+type CourseResponse {
+  id: String!
+}
+
+input CreateChapterInput {
+  courseId: String!
+  description: String!
+  title: String!
+}
+
+input CreateCourseInput {
+  categories: [String!]!
+  description: String!
+  difficulty: Int!
+  keywords: [String!]!
+  name: String!
+  price: Float!
+  thumbnail: ID
+}
+
+input CreateKeywordInput {
+  keyword: String!
+}
+
+input CreateUserInput {
+  email: String!
+  password: String!
+  username: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type File {
+  createdAt: String
+  file: String
+  fileUrl: String
+  id: String
+  updatedAt: String
+}
+
+input FilterCourseInputs {
+  categories: [String!]
+  fromDate: DateTime
+  keywords: [String!]
+  toDate: DateTime
+}
+
+input ForgotPasswordConfirmationInput {
+  confirmationToken: String!
+  newPassword: String!
+}
+
+input ForgotPasswordInput {
+  email: String!
+}
+
+type ForgotPasswordResponse {
+  token: String!
+}
+
+input GetUploadedFile {
+  id: String!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+type Keyword {
+  id: String!
+  keyword: String!
+}
+
+type KeywordResponse {
+  id: String!
+}
+
+input ListChaptersInput {
+  courseId: String!
+}
+
+type LoginResponse {
+  access_token: String!
+  refresh_token: String!
+  user: User!
+}
+
+input LoginUserInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  createCategory(name: String!): Category!
+  createChapter(createChapterInput: CreateChapterInput!): Boolean!
+  createCourse(createCourseInput: CreateCourseInput!): CourseResponse!
+  createKeyword(createKeywordInput: CreateKeywordInput!): KeywordResponse!
+  deleteCategory(uniqueIdentifierInput: UniqueIdentifierInput!): Category!
+  deleteChapter(deleteChapterInput: UniqueIdentifierInput!): Boolean!
+  deleteCourse(deleteCourseInput: UniqueIdentifierInput!): Boolean!
+  deleteFile(deleteUploadedFile: GetUploadedFile!): String!
+  deleteKeyword(keywordIdentifierInput: UniqueIdentifierInput!): Boolean!
+  forgotPassword(forgotPasswordInput: ForgotPasswordInput!): ForgotPasswordResponse!
+  inviteAdmin(inviteAdminInput: [String!]!): SuccessResponse!
+  login(loginUserInput: LoginUserInput!): LoginResponse!
+  refreshToAccessToken(refreshToAccessTokenInput: RefreshToAccessTokenInput!): SignupResponse!
+  resetPassword(resetPasswordInput: ResetPasswordInput!): Boolean!
+  setPassword(setPassword: SetPasswordInput!): LoginResponse!
+  signup(signupUserInput: CreateUserInput!): User!
+  stripePayment(stripeInputArgs: StripeInputArgs!): StripeResponse!
+  toggleCourseStatus(toggleCourseInput: ToggleCourseInput!, uniqueIdentifierInput: UniqueIdentifierInput!): Boolean!
+  toggleNotifications(notificationId: String!): String!
+  toggleUser(toggleUserInput: [ID!]!): SuccessResponse!
+  toggleWishlist(toggleWishlistInput: ToggleWishlistInput!): Boolean!
+  tokenConfirmation(tokenConfirmationInput: TokenConfirmationInput!): LoginResponse!
+  updateCategory(data: UpdateCategoryInput!, uniqueIdentifierInput: UniqueIdentifierInput!): Category!
+  updateChapter(data: UpdateChapterInput!, uniqueIdentifierInput: UniqueIdentifierInput!): Chapter!
+  updateCourse(updateCourseInput: UpdateCourseInput!): Course!
+  updateKeyword(data: UpdateKeywordInput!, keywordIdentifierInput: UniqueIdentifierInput!): Boolean!
+  updateWatchHistory(updateWatchHistoryInput: UpdateWatchHistoryInput!): Boolean!
+  updateprofile(updateProfileInput: UpdateProfileInput!): Boolean!
+  uploadFiles(uploadFileInput: UploadFileInput!): UploadFileResponse!
+  validateForgotPassword(forgotPasswordInput: ForgotPasswordConfirmationInput!): ValidateForgotPasswordResponse!
+}
+
+type Notifications {
+  description: String
+  id: ID!
+  read: Boolean
+}
+
+type PaginatedBoughtCourse {
+  boughtCourses: [BoughtCourseListResponse!]!
+  total: Int!
+}
+
+type PaginatedCategory {
+  categories: [Category!]!
+  total: Int!
+}
+
+type PaginatedChapter {
+  chapters: [Chapter!]!
+  total: Int!
+}
+
+type PaginatedCourse {
+  courses: [CourseListResponse!]!
+  total: Int!
+}
+
+type PaginatedFile {
+  files: [File!]!
+  total: Int!
+}
+
+type PaginatedKeyword {
+  keywords: [Keyword!]!
+  total: Int!
+}
+
+type PaginatedNotifications {
+  notifications: [Notifications!]!
+  total: Int!
+}
+
+type PaginatedPurchase {
+  purchases: [Purchase!]!
+  total: Int!
+}
+
+type PaginatedUser {
+  total: Int!
+  users: [User!]!
+}
+
+type PaginatedVideo {
+  total: Int!
+  video: [Video!]!
+}
+
+input PaginationArgs {
+  limit: Int
+  skip: Int
+}
+
+type Purchase {
+  amount: Int!
+  course: Course!
+  createdAt: DateTime!
+  user: User!
+}
+
+type Query {
+  File(getUploadedFile: GetUploadedFile!): File!
+  account: AccountTypeResponse!
+  allVideos(searchPaginationInput: SearchPaginationArgs!): PaginatedVideo!
+  getpermissions: JSON!
+  listBoughtCourses(filterArgs: FilterCourseInputs, searchPaginationInputs: SearchPaginationArgs!, sortOrderInputs: SortByFilters): PaginatedBoughtCourse!
+  listCategories(searchPaginationInputs: SearchPaginationArgs!): PaginatedCategory!
+  listChapters(listChaptersInput: ListChaptersInput!, searchPaginationArgs: SearchPaginationArgs!): PaginatedChapter!
+  listCourses(filterArgs: FilterCourseInputs, searchPaginationInputs: SearchPaginationArgs!, sortOrderInputs: SortByFilters): PaginatedCourse!
+  listCoursesLibrary(filterArgs: FilterCourseInputs, searchPaginationInputs: SearchPaginationArgs!, sortOrderInputs: SortByFilters): PaginatedCourse!
+  listFiles(paginationArgs: PaginationArgs): PaginatedFile!
+  listKeywords(searchPaginationInputs: SearchPaginationArgs!): PaginatedKeyword!
+  listNotifications(paginationArgs: PaginationArgs): PaginatedNotifications!
+  listVideos(viewChaptersInput: ViewChapterInput!): [Video!]!
+  purchaseHistoryList(paginationArgs: PaginationArgs): PaginatedPurchase!
+  user(email: String!): User!
+  users(searchPaginateInput: SearchPaginationArgs!): PaginatedUser
+  viewCategory(uniqueIdentifierInput: UniqueIdentifierInput!): Category!
+  viewChapter(viewChapterInput: UniqueIdentifierInput!): Chapter!
+  viewCourse(viewCourseInput: UniqueIdentifierInput!): CourseListResponse!
+  viewKeyword(keywordIdentifierInput: UniqueIdentifierInput!): Keyword!
+  wishList(searchPaginationInputs: SearchPaginationArgs!): PaginatedCourse!
+}
+
+input RefreshToAccessTokenInput {
+  refreshToken: String!
+}
+
+input ResetPasswordInput {
+  newPassword: String!
+  oldPassword: String!
+}
+
+type RoleResponse {
+  id: String!
+  name: String!
+}
+
+input SearchPaginationArgs {
+  limit: Int
+  search: String
+  skip: Int!
+}
+
+input SetPasswordInput {
+  confirmPassword: String!
+  password: String!
+}
+
+type SignupResponse {
+  access_token: String!
+  refresh_token: String!
+}
+
+input SortByFilters {
+  createdAt: SortOrder
+  name: SortOrder
+}
+
+enum SortOrder {
+  ASC
+  DESC
+}
+
+input StripeInputArgs {
+  courseId: String!
+}
+
+type StripeResponse {
+  checkoutUrl: String!
+}
+
+type SuccessResponse {
+  success: String!
+}
+
+input ToggleCourseInput {
+  courseStatus: Boolean!
+}
+
+input ToggleWishlistInput {
+  courseId: String!
+}
+
+input TokenConfirmationInput {
+  token: String!
+}
+
+input UniqueIdentifierInput {
+  id: ID!
+}
+
+input UpdateCategoryInput {
+  name: String
+}
+
+input UpdateChapterInput {
+  description: String!
+  title: String!
+  videos: [String!]!
+}
+
+input UpdateCourseInput {
+  categories: [String!]
+  description: String
+  difficulty: Int
+  id: String!
+  keywords: [String!]
+  name: String
+  price: Float
+  thumbnail: ID
+}
+
+input UpdateKeywordInput {
+  keyword: String!
+}
+
+input UpdateProfileInput {
+  keywords: [String!]
+  name: String!
+  username: String!
+}
+
+input UpdateWatchHistoryInput {
+  chapterId: ID!
+  courseId: ID!
+  endedOn: DateTime!
+  playedTill: Float!
+  startedOn: DateTime
+  videoId: ID!
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+input UploadFileInput {
+  file: Upload!
+}
+
+type UploadFileResponse {
+  fileUrl: String!
+  id: String!
+}
+
+type User {
+  createdAt: DateTime!
+  deactivated: Boolean!
+  email: String!
+  id: String!
+  keywords: [Keyword!]
+  name: String
+  role: RoleResponse
+  updatedAt: DateTime
+  username: String
+}
+
+type ValidateForgotPasswordResponse {
+  message: String!
+}
+
+type Video {
+  completionPercent: Float
+  description: String
+  filename: String
+  id: String
+  name: String
+  playtime: String
+  thumbnail: String
+}
+
+input ViewChapterInput {
+  chapterId: String!
+}
+
+type boughtUsers {
+  email: String
+  id: String
+}

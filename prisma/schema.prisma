@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                     String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                  String         @unique
+  password               String?         @db.VarChar(500)
+  name                   String?        @db.VarChar(255)
+  username               String?        @db.VarChar(255)
+  isEmailConfirmed       Boolean?       @default(false) @map("is_email_confirmed")
+  emailConfirmationToken String?        @map("email_confirmation_token")
+  createdAt              DateTime       @default(now()) @map("created_at")
+  updatedAt              DateTime?      @default(now()) @updatedAt @map("updated_at")
+  roleId                 String         @map("role_id") @db.Uuid
+  role                   Role           @relation(fields: [roleId], references: [id])
+  stripeCustomerId       String?        @map("stripe_customer_id")
+  deactivated            Boolean        @default(false)
+  courses                Course[]
+  wishlist               Wishlist[]
+  watchHistory           WatchHistory[]
+  purchases              Purchases[]
+  videos                 Video[]
+  keywords               Keyword[]
+  notifications          Notification[]
+
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String   @db.VarChar(255)
+  privileges  Json?
+  description String?  @db.VarChar(500)
+  userType    UserRole @unique @map("user_type")
+  User        User[]
+
+  @@map("roles")
+}
+
+model Category {
+  id      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name    String   @db.VarChar(255)
+  slug    String   @unique @db.VarChar(255)
+  courses Course[]
+
+  @@map("categories")
+}
+
+model Course {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String         @db.VarChar(255)
+  description  String?        @db.VarChar(500)
+  categories   Category[]
+  difficulty   Int            @db.SmallInt
+  creatorId    String         @map("creator_id") @db.Uuid
+  creator      User           @relation(fields: [creatorId], references: [id])
+  upload       Upload?         @relation(fields: [thumbnail], references: [id])
+  thumbnail    String?        @unique @map("thumbnail") @db.Uuid
+  price        Float          @db.Real
+  wishlistedBy Wishlist[]
+  watchHistory WatchHistory[]
+  purchases    Purchases[]
+  chapters     Chapter[]
+  keywords     Keyword[]
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime?      @default(now()) @updatedAt @map("updated_at")
+  courseStatus Boolean        @default(true)
+  
+  @@map("courses")
+}
+
+model Chapter {
+  id          String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title       String             @db.VarChar(255)
+  description String             @db.VarChar(500)
+  course      Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId    String             @map("course_id") @db.Uuid
+  order       Int?               @db.SmallInt
+  videos      ChaptersToVideos[]
+  watchHistory      WatchHistory[]
+
+  @@map("chapters")
+}
+
+model Video {
+  id           String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String             @db.VarChar(255)
+  description  String             @db.VarChar(500)
+  playlist     String?            @db.VarChar(500)
+  playtime     Float
+  filename     String             @db.VarChar(255)
+  user         User               @relation(fields: [adminId], references: [id])
+  adminId      String             @map("user_id") @db.Uuid
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime?          @default(now()) @updatedAt @map("updated_at")
+  chapters     ChaptersToVideos[]
+  watchHistory WatchHistory[]
+
+  @@map("videos")
+}
+
+model Notification {
+  id           String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user         User               @relation(fields: [userId], references: [id])
+  userId       String             @map("user_id") @db.Uuid
+  description  String             @db.VarChar(500)
+  read         Boolean?           @default(false)
+
+  @@map("notifications")
+}
+
+model Wishlist {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  course   Course @relation(fields: [courseId], references: [id])
+  courseId String @map("course_id") @db.Uuid
+  enduser  User   @relation(fields: [userId], references: [id])
+  userId   String @map("user_id") @db.Uuid
+
+  @@map("wishlist")
+}
+
+model WatchHistory {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String   @map("user_id") @db.Uuid
+  course     Course   @relation(fields: [courseId], references: [id])
+  courseId   String   @map("course_id") @db.Uuid
+  chapter    Chapter   @relation(fields: [chapterId], references: [id])
+  chapterId  String   @map("chapter_id") @db.Uuid
+  video      Video    @relation(fields: [videoId], references: [id])
+  videoId    String   @map("video_id") @db.Uuid
+  startedOn  DateTime @map("started_on")
+  playedTill Float    @map("played_till") @db.Real
+  endedOn    DateTime @map("ended_on")
+  completionPercent    Float? @default(0)@map("completion_percent")
+
+  @@unique([userId, courseId, videoId, chapterId], name: "courseWatchhistoryIdentifier")
+  @@map("watchhistory")
+}
+
+model Upload {
+  id           String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  file         String             @db.VarChar(500)
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime?          @default(now()) @updatedAt @map("updated_at")
+  course       Course?
+
+  @@map("upload")
+}
+
+model Purchases {
+  id              String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  stripePaymentId String @map("stripe_payment_id")
+  user            User   @relation(fields: [userId], references: [id])
+  userId          String @map("user_id") @db.Uuid
+  course          Course @relation(fields: [courseId], references: [id])
+  courseId        String @map("course_id") @db.Uuid
+  amount          Float
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime?      @default(now()) @updatedAt @map("updated_at")
+
+  @@map("purchases")
+}
+
+model Keyword {
+  id      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courses Course[]
+  users   User[]
+  keyword String
+
+  @@map("keyword")
+}
+
+model ChaptersToVideos {
+  chapter    Chapter  @relation(fields: [chapterId], references: [id])
+  chapterId  String   @map("chapter_id") @db.Uuid
+  video      Video    @relation(fields: [videoId], references: [id])
+  videoId    String   @map("video_id") @db.Uuid
+  assignedAt DateTime @default(now()) @map("assigned_at")
+  assignedBy String   @map("assigned_by") @db.Uuid
+  order      Int      @map("order")
+
+  @@id([chapterId, videoId])
+  @@map("_ChapterToVideo")
+}
+
+enum UserRole {
+  SUPERADMIN
+  ADMIN
+  ENDUSER
+}
